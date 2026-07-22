@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #171d29;
+  --bg-elevated: #1f2736;
+  --text-primary: #f2ede4;
+  --text-muted: #9aa5b8;
+  --accent: #c9a96a;
+  --accent-dim: rgba(201, 169, 106, 0.25);
+  --border: rgba(242, 237, 228, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: 'Inter', sans-serif;
+}
+
+section {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 2rem;
+  padding: 3.5rem 3rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-align: center;
+}
+
+/* signature element: a large ghosted quotation mark anchoring the card */
+section::before {
+  content: '\201C';
+  position: absolute;
+  top: 0.5rem;
+  left: 2rem;
+  font-family: 'Fraunces', serif;
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+h1 {
+  margin: 0 0 2.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.quote {
+  position: relative;
+  margin: 0 0 1.75rem;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.Author {
+  margin: 0 0 2.5rem;
+  font-size: 0.95rem;
+  font-weight: 1000;
+  color: var(--accent);
+
+}
+
+.Author::before {
+  content: '— ';
+}
+
+.New, .Previous, .Next {
+
+  margin: 2px;
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.75rem 1.75rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.New:hover, .Previous:hover, .Next:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.New:focus-visible, .Previous:focus-visible, .Next:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.New:active, .Previous:active, .Next:active{
+  transform: translateY(1px);
+}
+
+@media (max-width: 480px) {
+  section {
+    padding: 2.75rem 1.75rem;
+  }
+  section::before {
+    font-size: 4.5rem;
+  }
+}
